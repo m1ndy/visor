@@ -243,6 +243,17 @@
     <string name="live_problem_vpn">Escludi Visor dalla VPN.</string>
     <string name="live_drops">Lo streaming si interrompe spesso</string>
     <string name="live_use_glasses_host">Usa il Wi-Fi degli occhiali</string>
+    <string name="live_problem_local_network">Visor ha bisogno dell\'accesso alla rete locale.</string>
+    <string name="live_problem_no_network">Imposta una rete Wi-Fi nelle impostazioni della visione live.</string>
+    <string name="live_settings_wifi">Wi-Fi</string>
+    <string name="live_wifi_connection">Connessione</string>
+    <string name="live_wifi_direct">Wi-Fi Direct</string>
+    <string name="live_wifi_glasses">Wi-Fi degli occhiali</string>
+    <string name="live_wifi_network">Rete Wi-Fi</string>
+    <string name="live_wifi_network_auto">Come il telefono</string>
+    <string name="live_wifi_password_saved">Salvata sugli occhiali</string>
+    <string name="live_wifi_password_hint">Password (lascia vuoto se salvata sugli occhiali)</string>
+    <string name="live_wifi_network_note">Gli occhiali si collegano a questo Wi-Fi e trasmettono al telefono sulla rete locale. Usa una rete a 2,4 GHz: il 5 GHz a 80 MHz blocca il Wi-Fi degli occhiali.</string>
     <string name="language_voice">Voce</string>
     <string name="voice_ai_named">%1$s (voce IA)</string>
     <string name="voice_pitch_higher">Tono più alto</string>
@@ -330,6 +341,7 @@
     <string name="meta_ai_on_glasses">Fatto dagli occhiali</string>
     <string name="meta_ai_too_late">Troppo tardi per gli occhiali</string>
     <string name="meta_ai_phone">Telefono</string>
+    <string name="meta_ai_voice_question">Domanda a voce</string>
     <string name="meta_ai_call">Chiama %1$s</string>
     <string name="meta_ai_text">Scrivi a %1$s</string>
     <string name="meta_ai_reply">Rispondi a %1$s</string>
@@ -383,7 +395,7 @@
     <string name="search_words_hearing">conversation focus,focus,hearing correction,hearing aid,group conversation,udito,conversazion,apparecchio</string>
     <string name="search_words_memories">memor,remember,ricord</string>
     <string name="search_words_mcp">mcp,integra,tool,strument,connector,server</string>
-    <string name="search_words_backup">export,esporta,import,restore,ripristina</string>
+    <string name="search_words_backup">export,esporta,import,restore,ripristina,chiavi,crittografa,passphrase,credenziali</string>
     <string name="search_words_flags">flag,mobileconfig,gate</string>
     <string name="search_words_diagnostics">diagnos,link,verdict</string>
     <string name="search_words_event_log">log,events,eventi</string>
@@ -631,6 +643,7 @@
     <string name="ai_chatgpt_expired">Disconnesso: accedi di nuovo</string>
     <string name="ai_chatgpt_failed">Accesso non riuscito: %1$s</string>
     <string name="ai_web_unavailable">Questo modello non può cercare sul web</string>
+    <string name="ai_audio_unavailable">Questo modello non accetta audio</string>
     <string name="ai_key_checking">Chiedo al fornitore…</string>
     <plurals name="ai_key_works">
         <item quantity="one">Funziona · %d modello</item>
@@ -644,6 +657,8 @@
     <string name="ai_other_model">Inserisci l\'ID di un modello…</string>
     <string name="ai_lines_model">Modello per i riassunti del giorno</string>
     <string name="ai_same_model">Stesso modello</string>
+    <string name="ai_live_same_sub">Riconoscimento vocale e il modello sopra</string>
+    <string name="ai_live_audio_sub">Modello audio dal vivo</string>
     <string name="ai_section_answers">Come risponde</string>
     <string name="ai_voice">Voce</string>
     <string name="ai_voice_glasses">Quella degli occhiali</string>
@@ -661,7 +676,9 @@
     <string name="ai_tts_trying">La sta dicendo…</string>
     <string name="ai_glasses_voice">Voce degli occhiali</string>
     <string name="ai_glasses_voice_sub">Spento, le risposte sono dette con la voce del telefono.</string>
+    <string name="ai_audio_input">Invia l\'audio della voce</string>
     <string name="ai_vision">Usa la fotocamera</string>
+    <string name="ai_always_photo">Foto a ogni domanda</string>
     <string name="ai_voice_photos">Foto con la voce</string>
     <string name="ai_web">Cerca sul web</string>
     <string name="ai_quiet_actions">Nessuna risposta se le azioni riescono</string>
@@ -811,9 +828,40 @@
         <item quantity="other">%1$d impostazioni degli occhiali non ripristinate</item>
     </plurals>
     <string name="backup_visor_only">Solo Visor</string>
+    <string name="backup_encrypted">Crittografato</string>
+    <string name="backup_include_keys">Includi chiavi e account</string>
+    <string name="backup_include_keys_off">Disattivo per impostazione predefinita. Esclude chiavi degli occhiali, accessi, chiavi API e token.</string>
+    <string name="backup_include_keys_on">Crittografato con una passphrase. Include chiavi degli occhiali, accessi, chiavi API e token.</string>
+    <string name="backup_keys_warning_inline">Chiunque abbia questo file e la sua passphrase può accedere agli occhiali, all\'account Meta e alle chiavi API.</string>
+    <string name="backup_keys_warn_title">Includere chiavi e account?</string>
+    <string name="backup_keys_warn_intro">Questo backup sarà crittografato con una passphrase scelta da te e conterrà:</string>
+    <string name="backup_keys_warn_items">• Chiavi private degli occhiali, della Neural Band e del toolkit\n• Sessione di accesso a Meta\n• Chiavi API dell\'assistente e di Live AI, della voce cloud e accesso a ChatGPT\n• Credenziali e token OAuth delle integrazioni MCP\n• Chiave stream RTMP, password Wi-Fi Live, credenziali Spotify e token sviluppatore / VDK</string>
+    <string name="backup_keys_warn_risk">Chiunque abbia il file e la passphrase può controllare gli occhiali e usare questi account. Custodiscilo con cura ed eliminalo dopo il trasferimento sul nuovo telefono.</string>
+    <string name="backup_keys_warn_confirm">Includi chiavi</string>
+    <string name="backup_encrypt_title">Crittografa il backup</string>
+    <string name="backup_encrypt_text">Scegli una passphrase per proteggere questo backup. Ti servirà per ripristinarlo e non può essere recuperata.</string>
+    <string name="backup_passphrase_hint">Passphrase (almeno %1$d caratteri)</string>
+    <string name="backup_passphrase_confirm_hint">Conferma passphrase</string>
+    <string name="backup_passphrase_short">Usa almeno %1$d caratteri</string>
+    <string name="backup_passphrase_mismatch">Le passphrase non corrispondono</string>
+    <string name="backup_show_passphrase">Mostra passphrase</string>
+    <string name="backup_hide_passphrase">Nascondi passphrase</string>
+    <string name="backup_decrypt_title">Backup crittografato</string>
+    <string name="backup_decrypt_text">Inserisci la passphrase per sbloccare questo backup.</string>
+    <string name="backup_decrypt_text_dated">Salvato il %1$s. Inserisci la passphrase per sbloccarlo.</string>
+    <string name="backup_passphrase_enter_hint">Passphrase</string>
+    <string name="backup_unlock">Sblocca</string>
+    <string name="backup_wrong_passphrase">Passphrase errata o backup danneggiato</string>
+    <string name="backup_restored_with_keys">Ripristinato con chiavi e account</string>
+    <string name="backup_restored_pair_hint">Chiavi ripristinate. Abbina gli occhiali nelle impostazioni Bluetooth di Android per collegarli senza ripristinarli.</string>
     <string name="backup_restore_title">Ripristinare il backup del %1$s?</string>
     <string name="backup_restore_text">Le impostazioni di Visor e %1$d sugli occhiali.</string>
     <string name="backup_restore_away">Solo le impostazioni di Visor. Collega gli occhiali e ripristina di nuovo per le loro %1$d.</string>
+    <string name="backup_restore_keys_only">Verranno ripristinati impostazioni di Visor, accessi, chiavi API e token.</string>
+    <plurals name="backup_restore_keys_pairs">
+        <item quantity="one">Verranno ripristinati impostazioni di Visor, chiavi per %1$d paio di occhiali, accessi, chiavi API e token.</item>
+        <item quantity="other">Verranno ripristinati impostazioni di Visor, chiavi per %1$d paia di occhiali, accessi, chiavi API e token.</item>
+    </plurals>
 
     <string name="about_title">Informazioni</string>
     <string name="about_debug">Build di debug</string>
@@ -841,6 +889,7 @@
 
     <!-- Onboarding -->
     <string name="onboard_begin">Inizia</string>
+    <string name="onboard_restore">Ripristina da un backup</string>
     <string name="onboard_access_title">Cosa chiede Visor</string>
     <string name="onboard_skip">Non ora</string>
     <string name="onboard_continue">Continua</string>
@@ -985,6 +1034,7 @@
     <string name="feature_follow_ups_use">Chiedi qualcosa, poi continua a parlare dopo la risposta.</string>
     <string name="cf_start">Avvio</string>
     <string name="cf_hold">Tieni premuto per avviarlo</string>
+    <string name="cf_on_wear">Si avvia quando li indossi</string>
     <string name="feature_alarms">Sveglie</string>
     <string name="feature_alarms_about">Imposta le sveglie con la voce e gli occhiali le fanno suonare.</string>
     <string name="feature_alarms_use">Di\' “Hey Meta, metti una sveglia alle 7”.</string>
